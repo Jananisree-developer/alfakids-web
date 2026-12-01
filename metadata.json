@@ -1,0 +1,7 @@
+{
+  "name": "AlfaKidz",
+  "description": "A highly gamified social learning platform for kids with daily challenges, creative reels, interactive skills hub, global leaderboards, and a dedicated parent zone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE"]
+}
+

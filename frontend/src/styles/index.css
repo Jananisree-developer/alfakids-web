@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. BASE STYLES
+   ========================================================================== */
+@layer base {
+  body {
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-neutral-white);
+    color: var(--color-neutral-dark);
+  }
+}
+
+/* ==========================================================================
+   2. TAILWIND DESIGN TOKENS (THEME)
+   ========================================================================== */
+@theme {
+  /* ------------ A. BRAND COLORS ------------ */
+  --color-primary-purple: #6C3CFF;
+  --color-primary-pink: #FF4DC4;
+  --color-primary-orange: #FF9F1C;
+  --color-primary-yellow: #FFD60A;
+
+  /* Brand Tints & Halos */
+  --color-primary-halo: #EDE4FF;
+  --color-primary-soft: #F3EAFF;
+
+  /* ------------ B. NEUTRALS ------------ */
+  --color-neutral-dark: #14142B;
+  --color-neutral-gray: #5B5B75;
+  --color-neutral-light: #E8E8F0;
+  --color-neutral-border-hover: #C4C4D8;
+  --color-neutral-placeholder: #9E9EB2;
+  --color-neutral-white: #FFFFFF;
+  --color-neutral-bg: #F7F7FB;
+
+  /* ------------ C. STATUS COLORS ------------ */
+  --color-status-success: #22C55E;
+  --color-status-warning: #FF9E0D;
+  --color-status-error: #EF4444;
+  --color-status-error-halo: #FEE2E2;
+  --color-status-info: #3B82F6;
+
+  /* ------------ D. RADII ------------ */
+  --radius-btn: 28px;
+  --radius-input-pill: 22px;     /* Exact pill curve for Input, Textarea & Select */
+  --radius-popover: 20px;        /* Dropdown popover menu */
+  --radius-popover-item: 14px;   /* Dropdown menu items */
+  --radius-card: 16px;
+  --radius-chip: 16px;
+  --radius-input: 12px;
+
+  /* ------------ E. ICON SIZES & AVATARS ------------ */
+  --spacing-icon-tab: 24px;
+  --spacing-icon-topbar: 22px;
+  --spacing-icon-feature: 28px;
+  --spacing-icon-category: 40px;
+  --spacing-icon-action: 20px;
+  --spacing-avatar-sm: 40px;
+  --spacing-avatar-md: 48px;
+  --spacing-avatar-lg: 56px;
+
+  /* ------------ F. SHADOWS ------------ */
+  --shadow-sm: 0px 2px 4px rgba(20, 20, 43, 0.04);
+  --shadow-md: 0px 4px 8px rgba(20, 20, 43, 0.06);
+  --shadow-lg: 0px 8px 16px rgba(20, 20, 43, 0.10);
+  --shadow-popover: 0px 12px 32px rgba(20, 20, 43, 0.12);
+
+  /* ------------ G. GRADIENTS ------------ */
+  --background-image-gradient-primary: linear-gradient(135deg, #6C3CFF 0%, #FF4DC4 100%);
+  --background-image-gradient-secondary: linear-gradient(135deg, #FF9F1C 0%, #FFD60A 100%);
+  --background-image-gradient-accent: linear-gradient(135deg, #00D4FF 0%, #6C3CFF 100%);
+  --background-image-gradient-create-challenge: linear-gradient(90deg, #6C24FE 0%, #FF1E8E 52%, #FF8500 100%);
+  --background-image-gradient-submit-entry: linear-gradient(90deg, #FF1464 0%, #FF7D00 100%);
+
+  /* ------------ H. RESPONSIVE FLUID TYPOGRAPHY ------------ */
+  --font-display: 'Poppins', sans-serif;
+
+  /* Fluid Headings (automatically scale on mobile -> desktop) */
+  --text-h1: clamp(24px, 3vw, 28px);
+  --text-h1--line-height: 36px;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(18px, 2.5vw, 20px);
+  --text-h2--line-height: 28px;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(15px, 2vw, 16px);
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 15px;
+  --text-h4--line-height: 22px;
+  --text-h4--font-weight: 600;
+
+  --text-h5: 14px;
+  --text-h5--line-height: 20px;
+  --text-h5--font-weight: 500;
+
+  --text-h6: 12px;
+  --text-h6--line-height: 16px;
+  --text-h6--font-weight: 500;
+
+  /* Fluid Form Text Tokens (NEW) */
+  --text-input-label: clamp(13px, 1.2vw, 15px);
+  --text-input-value: clamp(13px, 1.2vw, 15px);
+  --text-counter: clamp(11px, 1.1vw, 13px);
+  --text-error: clamp(11px, 1.1vw, 12px);
+
+  /* Body Text */
+  --text-body-2: 14px;
+  --text-body-2--line-height: 20px;
+  --text-body-2--font-weight: 400;
+
+  --text-body-3: 12px;
+  --text-body-3--line-height: 16px;
+  --text-body-3--font-weight: 400;
+
+  --text-caption: 10px;
+  --text-caption--line-height: 14px;
+  --text-caption--font-weight: 400;
+
+  /* Buttons & Links */
+  --text-btn-lg: 16px;
+  --text-btn-lg--line-height: 24px;
+  --text-btn-lg--font-weight: 600;
+
+  --text-btn-md: 14px;
+  --text-btn-md--line-height: 20px;
+  --text-btn-md--font-weight: 500;
+
+  --text-link: 14px;
+  --text-link--line-height: 20px;
+  --text-link--font-weight: 600;
+}
+
+/* ==========================================================================
+   3. COMPONENTS LAYER
+   ========================================================================== */
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    background-image: var(--background-image-gradient-primary);
+    color: var(--color-neutral-white);
+    border-radius: var(--radius-btn);
+    padding: 14px 24px;
+    font: var(--text-btn-lg);
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-primary-purple);
+    border: 1px solid var(--color-primary-purple);
+    border-radius: var(--radius-btn);
+    padding: 14px 24px;
+    font: var(--text-btn-lg);
+    cursor: pointer;
+  }
+
+  .btn-text {
+    background: none;
+    border: none;
+    color: var(--color-primary-purple);
+    font: var(--text-link);
+    padding: 0;
+    cursor: pointer;
+  }
+
+  /* Cards & Chips */
+  .card {
+    background: var(--color-neutral-white);
+    border-radius: var(--radius-card);
+    box-shadow: 0px 8px 20px rgba(20, 20, 43, 0.05);
+    padding: 16px;
+  }
+
+  .chip {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-purple);
+    border-radius: var(--radius-chip);
+    padding: 6px 12px;
+    font: var(--text-body-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Links & States */
+  .link {
+    color: var(--color-primary-purple);
+    font: var(--text-link);
+    transition: color 0.15s ease;
+  }
+  .link:hover,
+  .link:active {
+    color: #4A20A0;
+  }
+  .link:visited {
+    color: #9B7CFF;
+  }
+  .link[aria-disabled="true"],
+  .link.is-disabled {
+    color: #C9B3FF;
+    pointer-events: none;
+  }
+
+  /* Headings Utility */
+  .heading {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 700;
+  }
+
+  .sub-heading {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+  }
+}
+
+/* ==========================================================================
+   4. UTILITIES
+   ========================================================================== */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

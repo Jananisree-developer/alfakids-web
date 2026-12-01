@@ -1,0 +1,580 @@
+/*@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", "Inter", sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-primary: #5B5FEF;
+  --color-secondary: #7C3AED;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+  }
+}
+
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/*
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+@import "tailwindcss";
+
+/* =========================================================
+   DESIGN SYSTEM
+   ========================================================= */
+
+@theme {
+  /* -------------------------------------------------------
+     Fonts
+     ------------------------------------------------------- */
+  --font-sans: "Poppins", "Inter", sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* -------------------------------------------------------
+     Brand Colors
+     ------------------------------------------------------- */
+
+  /* Primary */
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #7c3aed;
+  --color-primary-600: #6d28d9;
+  --color-primary-700: #5b21b6;
+  --color-primary-800: #4c1d95;
+  --color-primary-900: #6C3CFF;
+
+  /* Main purple from visual */
+  --color-brand: #5b5fef;
+  --color-brand-dark: #4f46e5;
+  --color-brand-light: #818cf8;
+
+  /* Secondary */
+  --color-secondary: #ec4899;
+  --color-secondary-light: #f472b6;
+  --color-secondary-dark: #db2777;
+
+  /* Accent */
+  --color-accent: #06b6d4;
+
+  /* -------------------------------------------------------
+     Semantic Colors
+     ------------------------------------------------------- */
+
+  --color-success: #22c55e;
+  --color-success-light: #dcfce7;
+  --color-success-dark: #16a34a;
+
+  --color-warning: #f59e0b;
+  --color-warning-light: #fef3c7;
+  --color-warning-dark: #d97706;
+
+  --color-danger: #ef4444;
+  --color-danger-light: #fee2e2;
+  --color-danger-dark: #dc2626;
+
+  --color-info: #3b82f6;
+  --color-info-light: #dbeafe;
+  --color-info-dark: #2563eb;
+
+  /* -------------------------------------------------------
+     Neutral Colors
+     ------------------------------------------------------- */
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+
+  /* -------------------------------------------------------
+     Backgrounds
+     ------------------------------------------------------- */
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+
+  /* -------------------------------------------------------
+     Borders
+     ------------------------------------------------------- */
+
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+  --color-border-dark: #cbd5e1;
+
+  /* -------------------------------------------------------
+     Gradients
+     ------------------------------------------------------- */
+
+  --background-image-primary-gradient:
+    linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+
+  --background-image-secondary-gradient:
+    linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+
+  --background-image-accent-gradient:
+    linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%);
+
+  --background-image-brand-gradient:
+    linear-gradient(135deg, #5b5fef 0%, #ec4899 100%);
+
+  /* -------------------------------------------------------
+     Border Radius
+     ------------------------------------------------------- */
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  /* -------------------------------------------------------
+     Shadows
+     ------------------------------------------------------- */
+
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);
+
+  --shadow-sm:
+    0 1px 3px rgb(15 23 42 / 0.08),
+    0 1px 2px rgb(15 23 42 / 0.04);
+
+  --shadow-md:
+    0 4px 12px rgb(15 23 42 / 0.08),
+    0 2px 4px rgb(15 23 42 / 0.04);
+
+  --shadow-lg:
+    0 10px 25px rgb(15 23 42 / 0.10),
+    0 4px 10px rgb(15 23 42 / 0.05);
+
+  --shadow-xl:
+    0 20px 40px rgb(15 23 42 / 0.12),
+    0 8px 16px rgb(15 23 42 / 0.06);
+
+  --shadow-brand:
+    0 8px 24px rgb(91 95 239 / 0.25);
+
+  /* -------------------------------------------------------
+     Transitions
+     ------------------------------------------------------- */
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: var(--color-neutral-800);
+    background: var(--color-background);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-neutral-900);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    color: white;
+    background: var(--color-brand);
+  }
+}
+
+
+/* =========================================================
+   REUSABLE COMPONENT STYLES
+   ========================================================= */
+
+@layer components {
+
+  /* -------------------------------------------------------
+     Buttons
+     ------------------------------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 0 18px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+
+    transition:
+      transform 150ms var(--ease-standard),
+      box-shadow 150ms var(--ease-standard),
+      background-color 150ms var(--ease-standard),
+      border-color 150ms var(--ease-standard);
+
+    user-select: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid rgb(91 95 239 / 0.25);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    color: white;
+    background: var(--color-brand);
+    box-shadow: var(--shadow-brand);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
+  }
+
+  .btn-secondary {
+    color: var(--color-brand);
+    background: white;
+    border-color: var(--color-brand);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-primary-50);
+  }
+
+  .btn-gradient {
+    color: white;
+    background: var(--background-image-brand-gradient);
+    box-shadow: var(--shadow-brand);
+  }
+
+  .btn-gradient:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-ghost {
+    color: var(--color-neutral-600);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    color: var(--color-brand);
+    background: var(--color-primary-50);
+  }
+
+  /* -------------------------------------------------------
+     Cards
+     ------------------------------------------------------- */
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-hover {
+    transition:
+      transform 200ms var(--ease-standard),
+      box-shadow 200ms var(--ease-standard);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* -------------------------------------------------------
+     Inputs
+     ------------------------------------------------------- */
+
+  .input {
+    width: 100%;
+    min-height: 42px;
+
+    padding: 0 14px;
+
+    color: var(--color-neutral-800);
+    background: white;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    outline: none;
+
+    transition:
+      border-color 150ms var(--ease-standard),
+      box-shadow 150ms var(--ease-standard);
+  }
+
+  .input::placeholder {
+    color: var(--color-neutral-400);
+  }
+
+  .input:hover {
+    border-color: var(--color-border-dark);
+  }
+
+  .input:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(91 95 239 / 0.12);
+  }
+
+  /* -------------------------------------------------------
+     Badges
+     ------------------------------------------------------- */
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    min-height: 26px;
+    padding: 0 10px;
+
+    border-radius: var(--radius-full);
+
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .badge-success {
+    color: #15803d;
+    background: var(--color-success-light);
+  }
+
+  .badge-warning {
+    color: #b45309;
+    background: var(--color-warning-light);
+  }
+
+  .badge-danger {
+    color: #b91c1c;
+    background: var(--color-danger-light);
+  }
+
+  .badge-info {
+    color: #1d4ed8;
+    background: var(--color-info-light);
+  }
+
+  /* -------------------------------------------------------
+     Section
+     ------------------------------------------------------- */
+
+  .section {
+    width: 100%;
+    padding: 64px 24px;
+  }
+
+  .section-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-description {
+    max-width: 640px;
+    margin-top: 12px;
+
+    color: var(--color-neutral-500);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+
+/* =========================================================
+   GRADIENT UTILITIES
+   ========================================================= */
+
+@utility bg-brand-gradient {
+  background-image: var(--background-image-brand-gradient);
+}
+
+@utility bg-primary-gradient {
+  background-image: var(--background-image-primary-gradient);
+}
+
+@utility bg-secondary-gradient {
+  background-image: var(--background-image-secondary-gradient);
+}
+
+@utility bg-accent-gradient {
+  background-image: var(--background-image-accent-gradient);
+}
+
+@utility text-gradient {
+  color: transparent;
+  background-image: var(--background-image-brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .section {
+    padding: 48px 16px;
+  }
+}
